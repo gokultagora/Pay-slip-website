@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Payslip Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Panel - Input Form -->
+        <div class="form-panel">
+            <div class="form-header">
+                <h1>Payslip Generator</h1>
+                <p>Create professional employee payslips</p>
+            </div>
+
+            <form id="payslipForm" class="payslip-form">
+                <!-- Company Information -->
+                <div class="form-section">
+                    <h3>Company Information</h3>
+                    <div class="form-group">
+                        <label class="form-label" for="companyName">Company Name *</label>
+                        <input type="text" id="companyName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="companyAddress">Company Address *</label>
+                        <textarea id="companyAddress" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="companyPhone">Phone</label>
+                            <input type="tel" id="companyPhone" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="companyEmail">Email</label>
+                            <input type="email" id="companyEmail" class="form-control">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employee Details -->
+                <div class="form-section">
+                    <h3>Employee Details</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="employeeName">Employee Name *</label>
+                            <input type="text" id="employeeName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="employeeId">Employee ID *</label>
+                            <input type="text" id="employeeId" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="designation">Designation</label>
+                            <input type="text" id="designation" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="department">Department</label>
+                            <input type="text" id="department" class="form-control">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="bankAccount">Bank Account</label>
+                            <input type="text" id="bankAccount" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="payPeriod">Pay Period *</label>
+                            <input type="text" id="payPeriod" class="form-control" placeholder="e.g., January 2025" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="payDate">Pay Date *</label>
+                        <input type="date" id="payDate" class="form-control" required>
+                    </div>
+                </div>
+
+                <!-- Earnings Section -->
+                <div class="form-section">
+                    <h3>Earnings</h3>
+                    <div id="earningsContainer">
+                        <!-- Dynamic earnings fields will be inserted here -->
+                    </div>
+                    <button type="button" id="addEarning" class="btn btn--secondary btn--sm">+ Add Custom Earning</button>
+                </div>
+
+                <!-- Deductions Section -->
+                <div class="form-section">
+                    <h3>Deductions</h3>
+                    <div id="deductionsContainer">
+                        <!-- Dynamic deductions fields will be inserted here -->
+                    </div>
+                    <button type="button" id="addDeduction" class="btn btn--secondary btn--sm">+ Add Custom Deduction</button>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="form-actions">
+                    <button type="button" id="resetForm" class="btn btn--outline">Reset Form</button>
+                    <button type="button" id="printPayslip" class="btn btn--primary">Print Payslip</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Right Panel - Live Preview -->
+        <div class="preview-panel">
+            <div class="preview-header">
+                <h2>Live Preview</h2>
+                <div class="preview-actions">
+                    <button type="button" id="downloadPdf" class="btn btn--primary btn--sm">Download PDF</button>
+                </div>
+            </div>
+
+            <div id="payslipPreview" class="payslip-preview">
+                <div class="payslip">
+                    <!-- Company Header -->
+                    <div class="payslip-header">
+                        <div class="company-info">
+                            <h2 id="previewCompanyName">Your Company Name</h2>
+                            <div id="previewCompanyAddress" class="company-address">Company Address Line 1<br>City, State - PIN</div>
+                            <div class="company-contact">
+                                <span id="previewCompanyPhone">+91 XXXXX XXXXX</span> | 
+                                <span id="previewCompanyEmail">hr@company.com</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payslip Title -->
+                    <div class="payslip-title">
+                        <h3>SALARY SLIP</h3>
+                        <div class="pay-period">
+                            For the month of <span id="previewPayPeriod">January 2025</span>
+                        </div>
+                    </div>
+
+                    <!-- Employee Info -->
+                    <div class="employee-info-section">
+                        <div class="info-row">
+                            <div class="info-item">
+                                <span class="label">Employee Name:</span>
+                                <span id="previewEmployeeName">Employee Name</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Employee ID:</span>
+                                <span id="previewEmployeeId">EMP001</span>
+                            </div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-item">
+                                <span class="label">Designation:</span>
+                                <span id="previewDesignation">Software Developer</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Department:</span>
+                                <span id="previewDepartment">IT Department</span>
+                            </div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-item">
+                                <span class="label">Bank Account:</span>
+                                <span id="previewBankAccount">XXXX-XXXX-XXXX-1234</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Pay Date:</span>
+                                <span id="previewPayDate">31/01/2025</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Earnings and Deductions Table -->
+                    <div class="salary-breakdown">
+                        <div class="breakdown-section">
+                            <h4>EARNINGS</h4>
+                            <div id="previewEarnings" class="breakdown-items">
+                                <!-- Dynamic earnings will be inserted here -->
+                            </div>
+                            <div class="total-row">
+                                <span>Total Earnings:</span>
+                                <span id="totalEarnings">₹43,500</span>
+                            </div>
+                        </div>
+
+                        <div class="breakdown-section">
+                            <h4>DEDUCTIONS</h4>
+                            <div id="previewDeductions" class="breakdown-items">
+                                <!-- Dynamic deductions will be inserted here -->
+                            </div>
+                            <div class="total-row">
+                                <span>Total Deductions:</span>
+                                <span id="totalDeductions">₹5,200</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Net Pay Section -->
+                    <div class="net-pay-section">
+                        <div class="net-pay-row">
+                            <span class="net-pay-label">NET PAY:</span>
+                            <span id="netPay" class="net-pay-amount">₹38,300</span>
+                        </div>
+                        <div class="amount-in-words">
+                            Amount in words: <span id="amountInWords">Thirty-eight Thousand Three Hundred Only</span>
+                        </div>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="payslip-footer">
+                        <p><small>This is a computer-generated payslip and does not require signature.</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
